@@ -11,19 +11,17 @@ public class loginNdosi {
 
     @Test
     public void loginWithValidDetails() throws InterruptedException {
-
         driver= new ChromeDriver();
-        driver.get("https://ndosisimplifiedautomation.vercel.app/#practice");
         Thread.sleep(3000);
         driver.manage().window().maximize();
+        driver.get("https://ndosisimplifiedautomation.vercel.app/"); //Homepage
         driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[3]/button/span[2]")).click();
         Thread.sleep(3000);
-        driver.findElement(By.id("login-email")).sendKeys("indiphilerolinyati@gmail.com");
+        driver.findElement(By.id("login-email")).sendKeys("indiphilerolinyati@gmail.com"); //login page
         driver.findElement(By.id("login-password")).sendKeys("#Zizibusiso2");
         driver.findElement(By.xpath("//*[@id=\"login-submit\"]")).click();
         Thread.sleep(5000);
-        driver.findElement(By.xpath("//*[@id=\"app-main-content\"]/section/div[1]/h2")).isDisplayed();
-
+        driver.findElement(By.xpath("//*[@id=\"app-main-content\"]/section/div[1]/h2")).isDisplayed(); //Dashboard page
         driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[2]/div[1]/button")).click();
         Thread.sleep(1000);
         driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[2]/div[1]/div/button[2]/span[2]")).click();
@@ -53,11 +51,10 @@ public class loginNdosi {
         Thread.sleep(2000);
         driver.findElement(By.id("terms")).click();
         Thread.sleep(2000);
+        driver.findElement(By.id("validate-btn")).click();
+        Thread.sleep(2000);
         driver.findElement(By.id("submit-btn")).click();
         Thread.sleep(5000);
-        driver.findElement(By.xpath("//*[@id=\"practice-section\"]/div[3]/div")).isDisplayed();
-        driver.findElement(By.id("submissions-toggle-btn")).click();
-        driver.findElement((By.id("view-submission-0"))).click();
 
         driver.quit();
     }

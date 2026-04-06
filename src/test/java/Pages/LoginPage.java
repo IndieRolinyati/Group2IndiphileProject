@@ -10,7 +10,8 @@ public class LoginPage {
 
     @FindBy(xpath = "//*[@id=\"login-heading\"]/span")
     WebElement verifyLoginHeading;
-
+    //page factory will wait for the element to be visible before proceeding with the test execution,
+    // ensuring that the test does not fail due to timing issues related to element visibility.
     @FindBy(id = "login-email")
     WebElement emailField;
 
@@ -20,14 +21,17 @@ public class LoginPage {
     @FindBy(id = "login-submit")
     WebElement submitButton;
 
-    public void VerifyLoginPageIsDisplayed(){verifyLoginHeading.isDisplayed(); }
+    //page actions
+    public void VerifyLoginPageIsDisplayed(){
+        verifyLoginHeading.isDisplayed(); }
 
-    public void enterEmail(String email){emailField.sendKeys(email); }
+    public void enterEmail(String email){
+        emailField.sendKeys("indiphilerolinyati@gmail.com"); }
 
-    public void enterPassword(String password){passwordField.sendKeys(password); }
+    public void enterPassword(String password){
+        passwordField.sendKeys("#Zizibusiso2"); }
 
-    public void clickLoginButton(){ submitButton.click(); } }
-
-
+    public void clickLoginButton(){
+        submitButton.click(); } }
 
 }

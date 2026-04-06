@@ -10,6 +10,7 @@ public class BrowserFactory {
 
     static WebDriver driver;
 
+        //parameter that has the choice of browser and url used
         public static WebDriver startBrowser(String browserChoice, String url) {
 
             if (browserChoice.equalsIgnoreCase("chrome")) {
@@ -19,7 +20,7 @@ public class BrowserFactory {
             } else if (browserChoice.equalsIgnoreCase("edge")) {
                 driver = new EdgeDriver();
             } else {
-                driver= new InternetExplorerDriver();
+                driver= new InternetExplorerDriver(); //default to internet explorer if the user does not specify a browser or specifies an invalid browser
             }
 
             driver.manage().window().maximize();
