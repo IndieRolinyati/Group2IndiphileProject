@@ -10,6 +10,7 @@ public class HomePage {
     //verify that the Homepage is displayed
     @FindBy(id = "overview-hero")
     WebElement verify_homePage;
+
     @FindBy(xpath = "//*[@id=\"app-root\"]/nav/div[1]/div[3]/button/span[2]")
     WebElement loginButton;
 

@@ -11,7 +11,7 @@ public class loginNdosi {
 
     @Test
     public void loginWithValidDetails() throws InterruptedException {
-        driver= new ChromeDriver();
+        driver = new ChromeDriver();
         Thread.sleep(3000);
         driver.manage().window().maximize();
         driver.get("https://ndosisimplifiedautomation.vercel.app/"); //Homepage
@@ -57,5 +57,48 @@ public class loginNdosi {
         Thread.sleep(5000);
 
         driver.quit();
+    }
+
+    @Test(priority = 1)
+    public void LoginWithValidDetails() throws InterruptedException {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://ndosisimplifiedautomation.vercel.app/");
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[3]/button/span[1]")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.id("login-email")).sendKeys("indiphilerolinyati@gmail.com");
+        driver.findElement(By.id("login-password")).sendKeys("#Zizibusiso2");
+        driver.findElement(By.xpath("//*[@id=\"login-submit\"]")).click();
+        Thread.sleep(3000);
+        driver.findElement(By.xpath("//*[@id=\"app-main-content\"]/section/div[1]/h2")).isDisplayed();//ended hear
+        Thread.sleep(3000);
+        driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[2]/div[1]/button")).click();
+        Thread.sleep(3000);
+        driver.findElement(By.xpath("//*[@id=\"app-root\"]/nav/div[1]/div[2]/div[1]/div/button[2]/span[2]")).click();
+        Thread.sleep(3000);
+        driver.findElement(By.id("tab-btn-web")).click();
+        driver.findElement(By.xpath("//*[@id=\"assessment-instructions\"]/summary")).click();
+        driver.findElement(By.id("deviceType")).click();
+        driver.findElement(By.xpath("//*[@id=\"deviceType\"]/option[2]")).click();
+        driver.findElement(By.id("brand")).click();
+        driver.findElement(By.xpath("//*[@id=\"brand\"]/option[2]")).click();
+        driver.findElement(By.id("storage-128GB")).click();
+        driver.findElement(By.id("color")).click();
+        driver.findElement(By.xpath("//*[@id=\"color\"]/option[4]")).click();
+        driver.findElement(By.id("quantity")).sendKeys("2");
+        driver.findElement(By.id("address")).sendKeys("123 Test Street");
+        driver.findElement(By.id("inventory-next-btn")).click();
+        driver.findElement(By.id("shipping-express")).click();
+        driver.findElement(By.id("warranty-1yr")).click();
+        driver.findElement(By.id("discount-code")).sendKeys("SAVE10");
+        driver.findElement(By.id("apply-discount-btn")).click();
+        driver.findElement(By.id("purchase-device-btn")).click();
+        Thread.sleep(2000);
+        driver.findElement(By.xpath("//*[@id=\"assessment-instructions\"]/summary")).click();
+        driver.findElement(By.xpath("//*[@id=\"purchase-success-toast\"]/div[1]")).isDisplayed();
+        driver.findElement(By.xpath("//*[@id=\"view-history-btn\"]")).click();
+        driver.findElement(By.id("inventory-form")).isDisplayed();
+
     }
 }

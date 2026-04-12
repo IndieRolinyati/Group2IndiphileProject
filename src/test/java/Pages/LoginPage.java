@@ -3,6 +3,11 @@ package Pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+import static org.openqa.selenium.support.ui.ExpectedConditions.visibilityOf;
 
 public class LoginPage {
 
@@ -21,17 +26,25 @@ public class LoginPage {
     @FindBy(id = "login-submit")
     WebElement submitButton;
 
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
     //page actions
-    public void VerifyLoginPageIsDisplayed(){
+    public void verifyLoginPageIsDisplayed(){
+        new WebDriverWait(driver, Duration.ofSeconds(15)).until(visibilityOf(verifyLoginHeading));
         verifyLoginHeading.isDisplayed(); }
 
     public void enterEmail(String email){
-        emailField.sendKeys("indiphilerolinyati@gmail.com"); }
+        emailField.sendKeys(email); }
 
     public void enterPassword(String password){
-        passwordField.sendKeys("#Zizibusiso2"); }
+        passwordField.sendKeys(password); }
 
     public void clickLoginButton(){
-        submitButton.click(); } }
+        submitButton.click(); }
+
+
+
 
 }
